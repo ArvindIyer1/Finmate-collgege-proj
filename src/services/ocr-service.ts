@@ -15,28 +15,28 @@ export async function ocrService(
   // In a real scenario, you'd process the dataUri.
   // Here, we'll just return a hardcoded result for demonstration.
   const mockReceiptText = `
-    THE COFFEE SHOP
-    123 Main Street, Anytown
+    THE CHAI SPOT
+    123 MG Road, Bangalore
     
-    Order #1234
+    Order #5678
     Date: 2023-10-27
-    Time: 09:15 AM
+    Time: 05:30 PM
 
-    1x Cappuccino   $4.50
-    1x Croissant    $3.25
+    2x Masala Chai   ₹120
+    1x Samosa Plate  ₹80
 
-    Subtotal:       $7.75
-    Tax (5%):       $0.39
+    Subtotal:       ₹200
+    GST (5%):       ₹10
     --------------------
-    TOTAL:          $8.14
+    TOTAL:          ₹210
 
-    Thank you for your visit!
+    Dhanyavaad!
   `;
 
   return {
     text: mockReceiptText,
-    amount: "8.14",
+    amount: "210",
     date: "2023-10-27",
-    merchant: "The Coffee Shop",
+    merchant: "The Chai Spot",
   };
 }

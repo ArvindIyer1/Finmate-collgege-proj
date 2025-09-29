@@ -10,15 +10,15 @@ const userImages = {
 
 export const initialUsers: User[] = [
   { id: 'user-1', name: 'You', avatarUrl: userImages['user-1'] },
-  { id: 'user-2', name: 'John Doe', avatarUrl: userImages['user-2'] },
-  { id: 'user-3', name: 'Emily Smith', avatarUrl: userImages['user-3'] },
-  { id: 'user-4', name: 'Mike Johnson', avatarUrl: userImages['user-4'] },
+  { id: 'user-2', name: 'Rohan Sharma', avatarUrl: userImages['user-2'] },
+  { id: 'user-3', name: 'Priya Patel', avatarUrl: userImages['user-3'] },
+  { id: 'user-4', name: 'Arjun Mehta', avatarUrl: userImages['user-4'] },
 ];
 
 export const initialGroups: Group[] = [
   {
     id: 'group-1',
-    name: 'Trip to Bali',
+    name: 'Trip to Goa',
     members: ['user-1', 'user-2', 'user-3'],
   },
   {
@@ -32,53 +32,53 @@ export const initialExpenses: Expense[] = [
   {
     id: 'exp-1',
     groupId: 'group-1',
-    description: 'Dinner at Beach Club',
-    amount: 90,
+    description: 'Dinner at Beach Shack',
+    amount: 7200,
     paidBy: 'user-2',
     date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
     category: 'Food',
     splits: [
-      { userId: 'user-1', amount: 30 },
-      { userId: 'user-2', amount: 30 },
-      { userId: 'user-3', amount: 30 },
+      { userId: 'user-1', amount: 2400 },
+      { userId: 'user-2', amount: 2400 },
+      { userId: 'user-3', amount: 2400 },
     ],
   },
   {
     id: 'exp-2',
     groupId: 'group-1',
     description: 'Scooter Rental',
-    amount: 50,
+    amount: 4000,
     paidBy: 'user-1',
     date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
     category: 'Transport',
     splits: [
-      { userId: 'user-1', amount: 25 },
-      { userId: 'user-2', amount: 25 },
+      { userId: 'user-1', amount: 2000 },
+      { userId: 'user-2', amount: 2000 },
     ],
   },
   {
     id: 'exp-3',
     groupId: 'group-2',
     description: 'Electricity Bill',
-    amount: 120,
+    amount: 9500,
     paidBy: 'user-4',
     date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
     category: 'Utilities',
     splits: [
-      { userId: 'user-1', amount: 60 },
-      { userId: 'user-4', amount: 60 },
+      { userId: 'user-1', amount: 4750 },
+      { userId: 'user-4', amount: 4750 },
     ],
   },
   {
     id: 'exp-4',
     groupId: 'group-1',
-    description: 'Surfing Lessons',
-    amount: 100,
+    description: 'Water Sports',
+    amount: 8000,
     paidBy: 'user-3',
     date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
     category: 'Entertainment',
     splits: [
-      { userId: 'user-3', amount: 100 },
+      { userId: 'user-3', amount: 8000 },
     ],
   },
 ];

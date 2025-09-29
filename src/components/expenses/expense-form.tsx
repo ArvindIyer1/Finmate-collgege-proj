@@ -27,7 +27,7 @@ import { Separator } from "@/components/ui/separator";
 
 const formSchema = z.object({
   description: z.string().min(1, "Description is required."),
-  amount: z.coerce.number().min(0.01, "Amount must be greater than 0."),
+  amount: z.coerce.number().min(1, "Amount must be greater than 0."),
   date: z.date({ required_error: "A date is required." }),
   groupId: z.string().min(1, "Please select a group."),
   paidBy: z.string().min(1, "Please select who paid."),
@@ -91,7 +91,7 @@ export default function ExpenseForm({ onSubmitted }: ExpenseFormProps) {
     const membersInSplit = fields.filter(field => form.getValues('splits').find(s => s.userId === field.userId));
     if (membersInSplit.length === 0 || amount <= 0) return;
 
-    const splitAmount = parseFloat((amount / membersInSplit.length).toFixed(2));
+    const splitAmount = Math.floor(amount / membersInSplit.length);
     const remainder = amount - splitAmount * membersInSplit.length;
 
     const updatedSplits = fields.map((field, index) => ({
@@ -115,7 +115,7 @@ export default function ExpenseForm({ onSubmitted }: ExpenseFormProps) {
   
   const onSubmit = (values: ExpenseFormValues) => {
     const totalSplit = values.splits.reduce((sum, s) => sum + s.amount, 0);
-    if (Math.abs(totalSplit - values.amount) > 0.01) {
+    if (Math.abs(totalSplit - values.amount) >= 1) {
       form.setError("amount", {
         type: "manual",
         message: `The total split amount (${totalSplit.toFixed(2)}) does not match the expense amount (${values.amount.toFixed(2)}).`,
@@ -153,7 +153,7 @@ export default function ExpenseForm({ onSubmitted }: ExpenseFormProps) {
         
         <div>
           <Label htmlFor="amount">Amount</Label>
-          <Input id="amount" type="number" step="0.01" {...form.register("amount")} />
+          <Input id="amount" type="number" step="1" {...form.register("amount")} />
           {form.formState.errors.amount && <p className="text-sm text-destructive">{form.formState.errors.amount.message}</p>}
         </div>
 
@@ -267,12 +267,12 @@ export default function ExpenseForm({ onSubmitted }: ExpenseFormProps) {
                       name={`splits.${index}.amount`}
                       render={({ field }) => (
                         <div className="flex items-center gap-2">
-                            <span className="text-muted-foreground">$</span>
+                            <span className="text-muted-foreground">₹</span>
                             <Input
                             {...field}
                             id={`splits.${index}.amount`}
                             type="number"
-                            step="0.01"
+                            step="1"
                             className="w-24"
                             />
                         </div>
